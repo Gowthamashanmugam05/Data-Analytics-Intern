@@ -1,0 +1,45 @@
+Order ID,Date,Customer Name,Product Name,Category,Revenue,Units Sold,Region,Payment Method
+ORD001,2026-01-05,Alice Smith,Wireless Headphones,Electronics,199.98,2,North,Credit Card
+ORD002,2026-01-12,Bob Johnson,Running Shoes,Apparel,85.50,1,West,PayPal
+ORD003,2026-01-18,Charlie Brown,Coffee Maker,Home & Kitchen,120.00,1,East,Credit Card
+ORD004,2026-01-22,Diana Prince,Mechanical Keyboard,Electronics,259.98,2,South,Bank Transfer
+ORD005,2026-02-02,Ethan Hunt,Ergonomic Chair,Home & Kitchen,350.00,1,North,Credit Card
+ORD006,2026-02-05,Fiona Gallagher,Yoga Mat,Sports & Outdoors,29.99,1,East,PayPal
+ORD007,2026-02-10,George Costanza,Smart Watch,Electronics,450.00,3,West,Credit Card
+ORD008,2026-02-14,Hannah Baker,Bluetooth Speaker,Electronics,59.99,1,South,Crypto
+ORD009,2026-02-20,Ian Malcolm,Leather Wallet,Apparel,45.00,1,North,Bank Transfer
+ORD010,2026-02-25,Julia Roberts,Air Fryer,Home & Kitchen,180.00,1,West,Credit Card
+ORD011,2026-03-02,Kevin Bacon,Hiking Backpack,Sports & Outdoors,240.00,2,East,PayPal
+ORD012,2026-03-05,Laura Croft,Python Programming Guide,Books,39.99,1,South,Credit Card
+ORD013,2026-03-11,Michael Scott,Dunder Mifflin Mug,Home & Kitchen,30.00,2,North,PayPal
+ORD014,2026-03-15,Nancy Drew,Magnifying Glass,Books,15.50,1,East,Bank Transfer
+ORD015,2026-03-18,Oliver Queen,Compound Bow,Sports & Outdoors,600.00,1,West,Credit Card
+ORD016,2026-03-24,Penelope Cruz,Noise Cancelling Earbuds,Electronics,358.00,2,South,Credit Card
+ORD017,2026-04-01,Quentin Tarantino,Pulp Fiction Script,Books,25.00,1,North,PayPal
+ORD018,2026-04-05,Rachel Green,Designer Dress,Apparel,450.00,1,West,Credit Card
+ORD019,2026-04-10,Steve Rogers,Vibranium Shield Replica,Sports & Outdoors,850.00,1,East,Bank Transfer
+ORD020,2026-04-15,Tony Stark,Arc Reactor Desk Toy,Electronics,1200.00,4,South,Crypto
+ORD021,2026-04-20,Ursula Buffay,Acoustic Guitar,Sports & Outdoors,220.00,1,North,Credit Card
+ORD022,2026-04-25,Victor Stone,Cyborg Action Figure,Electronics,45.00,1,West,PayPal
+ORD023,2026-04-28,Wanda Maximoff,Red Velvet Cloak,Apparel,150.00,1,East,Credit Card
+ORD024,2026-05-02,Xavier Charles,Wheelchair Accessory,Home & Kitchen,125.00,1,South,Bank Transfer
+ORD025,2026-05-06,Yvonne Strahovski,Agent Notepad,Books,12.99,1,North,PayPal
+ORD026,2026-05-10,Zachary Levi,Shazam Hoodie,Apparel,55.00,1,West,Credit Card
+ORD027,2026-05-14,Amy Farrah Fowler,Lab Coat,Apparel,70.00,2,East,PayPal
+ORD028,2026-05-18,Bruce Wayne,Bat-shaped Batarangs,Sports & Outdoors,450.00,5,South,Crypto
+ORD029,2026-05-22,Clark Kent,Glasses & Suit Combo,Apparel,350.00,1,North,Credit Card
+ORD030,2026-05-26,David Miller,Water Bottle,Sports & Outdoors,19.99,1,West,Bank Transfer
+ORD031,2026-05-29,Emily Watson,Novel "The Sea",Books,18.50,1,East,Credit Card
+ORD032,2026-06-01,Frank Castle,Tactical Vest,Apparel,180.00,1,South,Credit Card
+ORD033,2026-06-02,Grace Hopper,Debugging Tool Set,Electronics,299.00,1,North,PayPal
+ORD034,2026-06-03,Harry Potter,Magic Wand Replica,Toys & Hobbies,150.00,2,West,Credit Card
+ORD035,2026-06-04,Indiana Jones,Leather Fedora,Apparel,120.00,1,East,Bank Transfer
+ORD036,2026-06-05,Jack Sparrow,Pirate Compass,Toys & Hobbies,75.00,3,South,PayPal
+ORD037,2026-01-25,Peter Parker,Web Shooter Cartridge,Electronics,120.00,4,North,Credit Card
+ORD038,2026-02-28,Bruce Banner,Elastic Trousers,Apparel,45.00,1,West,Bank Transfer
+ORD039,2026-03-30,Arthur Dent,Hitchhiker Towel,Home & Kitchen,19.99,1,East,PayPal
+ORD040,2026-04-30,Neo Anderson,Black Trenchcoat,Apparel,320.00,1,South,Crypto
+ORD041,2026-05-31,Luke Skywalker,Lightsaber Stand,Toys & Hobbies,89.99,1,North,Credit Card
+ORD042,2026-06-05,Leia Organa,White Gown,Apparel,240.00,1,West,Credit Card
+ORD043,2026-06-05,Han Solo,Blaster Holster,Apparel,95.00,1,East,Bank Transfer
+ORD044,2026-06-06,Chewbacca,Crossbow Strap,Sports & Outdoors,60.00,1,South,PayPal

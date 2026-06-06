@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sales & Revenue Analytics Dashboard</title>
+    <meta name="description" content="An interactive, high-fidelity business intelligence dashboard to visualize KPIs, sales trends, and category performance with CSV/Excel import support.">
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    
+    <!-- Stylesheet -->
+    <link rel="stylesheet" href="styles.css">
+    
+    <!-- Chart.js CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <!-- SheetJS (XLSX) CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+    <!-- Lucide Icons CDN -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    
+    <!-- Application Logic -->
+    <script src="app.js?v=2" defer></script>
+</head>
+<body>
+    <div class="app-container">
+        <!-- Dashboard Header -->
+        <header class="dashboard-header">
+            <div class="brand-section">
+                <div class="logo-container">
+                    <i data-lucide="bar-chart-3" class="logo-icon"></i>
+                </div>
+                <div>
+                    <h1 class="dashboard-title">Sales & Revenue Analytics</h1>
+                    <p class="dashboard-subtitle">Real-time business insights and interactive forecasting</p>
+                </div>
+            </div>
+            
+            <div class="header-controls">
+                <!-- Theme Switcher -->
+                <button id="theme-toggle-btn" class="control-btn theme-toggle" title="Toggle Theme" aria-label="Toggle Dark/Light Mode">
+                    <i data-lucide="sun" class="sun-icon"></i>
+                    <i data-lucide="moon" class="moon-icon"></i>
+                </button>
+                
+                <!-- Import Data Controls -->
+                <div class="import-group">
+                    <button id="sample-data-btn" class="btn btn-secondary">
+                        <i data-lucide="database"></i>
+                        <span>Load Sample Data</span>
+                    </button>
+                    <label for="file-upload-input" class="btn btn-primary">
+                        <i data-lucide="upload"></i>
+                        <span>Import CSV / Excel</span>
+                    </label>
+                    <input type="file" id="file-upload-input" accept=".csv, .xlsx, .xls" style="display: none;">
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Workspace -->
+        <main class="dashboard-content">
+            
+            <!-- File Drag and Drop Zone / Instructions (Shown when no data is loaded) -->
+            <section id="welcome-panel" class="welcome-card card">
+                <div class="welcome-content">
+                    <div class="upload-icon-wrapper">
+                        <i data-lucide="cloud-lightning" class="welcome-glow-icon"></i>
+                    </div>
+                    <h2>Welcome to Antigravity Analytics</h2>
+                    <p>Get started by uploading your sales dataset in Excel or CSV format, or explore the dashboard with our pre-loaded sample dataset.</p>
+                    <div class="welcome-actions">
+                        <button id="welcome-sample-btn" class="btn btn-primary btn-large">
+                            <i data-lucide="database"></i> Load Sample Dataset
+                        </button>
+                        <button id="welcome-upload-btn" class="btn btn-secondary btn-large" onclick="document.getElementById('file-upload-input').click()">
+                            <i data-lucide="upload-cloud"></i> Upload CSV or Excel
+                        </button>
+                    </div>
+                    <div class="file-drop-area" id="drag-drop-zone">
+                        <i data-lucide="arrow-down-to-line"></i>
+                        <span>Drag & drop files here to import instantly</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Dashboard Grid (Hidden until data is loaded) -->
+            <div id="dashboard-grid" class="dashboard-grid hidden">
+                
+                <!-- Slicers and Filters Panel -->
+                <section class="filters-card card">
+                    <div class="card-header">
+                        <div class="card-title-group">
+                            <i data-lucide="sliders-horizontal" class="section-icon"></i>
+                            <h3>Interactive Filter & Analysis Panel</h3>
+                        </div>
+                        <button id="clear-filters-btn" class="btn-text" title="Reset all active filters">
+                            <i data-lucide="rotate-ccw"></i> Reset Filters
+                        </button>
+                    </div>
+                    <div class="filters-grid">
+                        <div class="filter-control">
+                            <label for="filter-category">Product Category</label>
+                            <select id="filter-category" class="form-select">
+                                <option value="all">All Categories</option>
+                            </select>
+                        </div>
+                        <div class="filter-control">
+                            <label for="filter-region">Geographic Region</label>
+                            <select id="filter-region" class="form-select">
+                                <option value="all">All Regions</option>
+                            </select>
+                        </div>
+                        <div class="filter-control">
+                            <label for="filter-payment">Payment Method</label>
+                            <select id="filter-payment" class="form-select">
+                                <option value="all">All Payments</option>
+                            </select>
+                        </div>
+                        <div class="filter-control">
+                            <label for="filter-start-date">Start Date</label>
+                            <input type="date" id="filter-start-date" class="form-input">
+                        </div>
+                        <div class="filter-control">
+                            <label for="filter-end-date">End Date</label>
+                            <input type="date" id="filter-end-date" class="form-input">
+                        </div>
+                    </div>
+                </section>
+
+                <!-- KPI Metrics Cards Grid -->
+                <section class="kpi-grid">
+                    <!-- Total Revenue Card -->
+                    <div class="kpi-card card">
+                        <div class="kpi-header">
+                            <span class="kpi-title">Total Revenue</span>
+                            <div class="kpi-icon-wrapper rev">
+                                <i data-lucide="dollar-sign"></i>
+                            </div>
+                        </div>
+                        <div class="kpi-value-container">
+                            <span id="kpi-revenue" class="kpi-value">$0.00</span>
+                        </div>
+                        <div class="kpi-footer">
+                            <span id="kpi-revenue-trend" class="trend-badge positive">
+                                <i data-lucide="trending-up"></i>
+                                <span>+0.0%</span>
+                            </span>
+                            <span class="kpi-label">vs expected target</span>
+                        </div>
+                    </div>
+
+                    <!-- Total Orders Card -->
+                    <div class="kpi-card card">
+                        <div class="kpi-header">
+                            <span class="kpi-title">Orders Processed</span>
+                            <div class="kpi-icon-wrapper sales">
+                                <i data-lucide="shopping-cart"></i>
+                            </div>
+                        </div>
+                        <div class="kpi-value-container">
+                            <span id="kpi-orders" class="kpi-value">0</span>
+                        </div>
+                        <div class="kpi-footer">
+                            <span id="kpi-orders-trend" class="trend-badge positive">
+                                <i data-lucide="trending-up"></i>
+                                <span>+0.0%</span>
+                            </span>
+                            <span class="kpi-label">vs previous period</span>
+                        </div>
+                    </div>
+
+                    <!-- Units Sold Card -->
+                    <div class="kpi-card card">
+                        <div class="kpi-header">
+                            <span class="kpi-title">Items Sold</span>
+                            <div class="kpi-icon-wrapper units">
+                                <i data-lucide="package"></i>
+                            </div>
+                        </div>
+                        <div class="kpi-value-container">
+                            <span id="kpi-units" class="kpi-value">0</span>
+                        </div>
+                        <div class="kpi-footer">
+                            <span id="kpi-units-trend" class="trend-badge neutral">
+                                <i data-lucide="minus"></i>
+                                <span>Stable</span>
+                            </span>
+                            <span class="kpi-label">volume metrics</span>
+                        </div>
+                    </div>
+
+                    <!-- Avg Order Value Card -->
+                    <div class="kpi-card card">
+                        <div class="kpi-header">
+                            <span class="kpi-title">Avg Order Value (AOV)</span>
+                            <div class="kpi-icon-wrapper aov">
+                                <i data-lucide="ticket"></i>
+                            </div>
+                        </div>
+                        <div class="kpi-value-container">
+                            <span id="kpi-aov" class="kpi-value">$0.00</span>
+                        </div>
+                        <div class="kpi-footer">
+                            <span id="kpi-aov-trend" class="trend-badge positive">
+                                <i data-lucide="trending-up"></i>
+                                <span>+0.0%</span>
+                            </span>
+                            <span class="kpi-label">per transaction</span>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Visualizations / Charts Grid -->
+                <section class="charts-grid">
+                    <!-- Chart 1: Revenue Trends (Line/Area Chart) -->
+                    <div class="chart-card card span-8">
+                        <div class="card-header">
+                            <div class="card-title-group">
+                                <i data-lucide="activity" class="chart-header-icon color-blue"></i>
+                                <h3>Revenue & Unit Sales Trends</h3>
+                            </div>
+                            <span class="chart-legend-indicator">Monthly Aggregation</span>
+                        </div>
+                        <div class="chart-wrapper">
+                            <canvas id="trend-chart"></canvas>
+                        </div>
+                    </div>
+
+                    <!-- Chart 2: Category Breakdown (Doughnut Chart) -->
+                    <div class="chart-card card span-4">
+                        <div class="card-header">
+                            <div class="card-title-group">
+                                <i data-lucide="pie-chart" class="chart-header-icon color-purple"></i>
+                                <h3>Revenue Share by Category</h3>
+                            </div>
+                        </div>
+                        <div class="chart-wrapper">
+                            <canvas id="category-chart"></canvas>
+                        </div>
+                    </div>
+
+                    <!-- Chart 3: Top Performing Products (Bar Chart) -->
+                    <div class="chart-card card span-6">
+                        <div class="card-header">
+                            <div class="card-title-group">
+                                <i data-lucide="trophy" class="chart-header-icon color-gold"></i>
+                                <h3>Top Products by Sales Volume</h3>
+                            </div>
+                        </div>
+                        <div class="chart-wrapper">
+                            <canvas id="products-chart"></canvas>
+                        </div>
+                    </div>
+
+                    <!-- Chart 4: Region and Payments (Bar/Radar Chart) -->
+                    <div class="chart-card card span-6">
+                        <div class="card-header">
+                            <div class="card-title-group">
+                                <i data-lucide="globe" class="chart-header-icon color-green"></i>
+                                <h3>Regional Revenue Performance</h3>
+                            </div>
+                        </div>
+                        <div class="chart-wrapper">
+                            <canvas id="region-chart"></canvas>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Detailed Raw Data Table -->
+                <section class="table-card card">
+                    <div class="table-header-controls">
+                        <div class="table-title-container">
+                            <i data-lucide="table-properties" class="table-icon"></i>
+                            <div>
+                                <h3>Detailed Sales Transaction Ledger</h3>
+                                <p class="table-subtitle">Search, sort, filter, and export transaction logs</p>
+                            </div>
+                        </div>
+                        <div class="table-actions">
+                            <div class="search-box">
+                                <i data-lucide="search"></i>
+                                <input type="text" id="table-search-input" placeholder="Search by customer, product..." class="form-input">
+                            </div>
+                            <button id="export-csv-btn" class="btn btn-secondary btn-icon-only" title="Export current filtered list to CSV">
+                                <i data-lucide="download"></i>
+                                <span>Export CSV</span>
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div class="table-responsive">
+                        <table id="sales-table">
+                            <thead>
+                                <tr>
+                                    <th data-column="Order ID" class="sortable">Order ID <i data-lucide="chevrons-up-down" class="sort-icon"></i></th>
+                                    <th data-column="Date" class="sortable">Date <i data-lucide="chevrons-up-down" class="sort-icon"></i></th>
+                                    <th data-column="Customer Name" class="sortable">Customer <i data-lucide="chevrons-up-down" class="sort-icon"></i></th>
+                                    <th data-column="Product Name" class="sortable">Product <i data-lucide="chevrons-up-down" class="sort-icon"></i></th>
+                                    <th data-column="Category" class="sortable">Category <i data-lucide="chevrons-up-down" class="sort-icon"></i></th>
+                                    <th data-column="Revenue" class="sortable">Revenue <i data-lucide="chevrons-up-down" class="sort-icon"></i></th>
+                                    <th data-column="Units Sold" class="sortable">Units <i data-lucide="chevrons-up-down" class="sort-icon"></i></th>
+                                    <th data-column="Region" class="sortable">Region <i data-lucide="chevrons-up-down" class="sort-icon"></i></th>
+                                    <th data-column="Payment Method" class="sortable">Payment <i data-lucide="chevrons-up-down" class="sort-icon"></i></th>
+                                </tr>
+                            </thead>
+                            <tbody id="sales-table-body">
+                                <!-- Dynamic rows go here -->
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <!-- Pagination -->
+                    <div class="table-pagination">
+                        <span id="table-page-info" class="pagination-info">Showing 0 to 0 of 0 entries</span>
+                        <div class="pagination-buttons">
+                            <button id="prev-page-btn" class="btn btn-small" disabled>
+                                <i data-lucide="chevron-left"></i> Previous
+                            </button>
+                            <button id="next-page-btn" class="btn btn-small" disabled>
+                                Next <i data-lucide="chevron-right"></i>
+                            </button>
+                        </div>
+                    </div>
+                </section>
+            </div>
+        </main>
+        
+        <!-- Toast Notification Area -->
+        <div id="toast-container" class="toast-container"></div>
+    </div>
+</body>
+</html>
